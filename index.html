@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinterillo Pro - Gestión de Seguridad Ciudadana</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --vibras: #27ae60;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 10px solid var(--vibras); }
+        .header { text-align: center; border-bottom: 2px solid #eee; margin-bottom: 30px; padding-bottom: 20px; }
+        .logo { font-weight: bold; color: var(--vibras); font-size: 24px; letter-spacing: 1px; }
+        .form-section { background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 20px; border-left: 5px solid var(--accent); }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn { background: var(--vibras); color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn:hover { background: #219150; }
+        .document-preview { border: 1px solid #ddd; padding: 50px; margin-top: 30px; background: #fff; font-size: 12pt; text-align: justify; white-space: pre-wrap; display: none; }
+        @media print {
+            .no-print { display: none; }
+            .container { box-shadow: none; border: none; width: 100%; max-width: 100%; }
+            .document-preview { display: block !important; border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">VIBRAS POSITIVAS - TINTERILLO PRO</div>
+        <p><em>"Soluciones Legales con Calidad y Cumplimiento"</em></p>
+    </div>
+
+    <div class="no-print">
+        <h3>DERECHO DE PETICIÓN: SEGURIDAD COMUNITARIA (CAUCASIA)</h3>
+        <div class="form-section">
+            <label>Nombre del Líder Comunitario o Vocero:</label>
+            <input type="text" id="vocero" placeholder="Ej: Harold Augusto Marin Machado">
+            
+            <label>Barrio / Sector Afectado:</label>
+            <input type="text" id="barrio" placeholder="Ej: Barrio Centro, Caucasia">
+            
+            <label>Entidad a la que se dirige:</label>
+            <input type="text" id="entidad" value="ALCALDÍA MUNICIPAL DE CAUCASIA - SECRETARÍA DE GOBIERNO">
+            
+            <label>Detalles de la Inseguridad (Opcional):</label>
+            <textarea id="detalles" rows="3">Aumento indiscriminado de hurtos a mano armada y robos a establecimientos comerciales en horas del mediodía.</textarea>
+        </div>
+        <button class="btn" onclick="generarDocumento()">Generar Documento Profesional</button>
+        <button class="btn" style="background: #34495e;" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div id="preview" class="document-preview">
+        </div>
+
+    <div class="header" style="margin-top: 50px; border-top: 1px solid #eee;">
+        <p style="font-size: 10px;">Desarrollado por Vibras Positivas © 2026 - Todos los derechos reservados. <br> Documento ajustado a la Ley 1755 de 2015 y Constitución Política de Colombia.</p>
+    </div>
+</div>
+
+<script>
+function generarDocumento() {
+    const fecha = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+    const vocero = document.getElementById('vocero').value || "[NOMBRE DEL VOCERO]";
+    const barrio = document.getElementById('barrio').value || "[BARRIO]";
+    const entidad = document.getElementById('entidad').value;
+    const detalles = document.getElementById('detalles').value;
+
+    const texto = `
+Caucasia, Antioquia, ${fecha}
+
+Señores:
+**${entidad}**
+E. S. D.
+
+**REF: DERECHO DE PETICIÓN EN INTERÉS GENERAL (Art. 23 C.P.)**
+
+Los suscritos, ciudadanos residentes y/o comerciantes del sector de **${barrio}**, actuando en ejercicio del Derecho de Petición consagrado en el artículo 23 de la Constitución Política de Colombia y desarrollado por la Ley 1755 de 2015, nos dirigimos a su despacho con el fin de solicitar medidas urgentes de seguridad basándonos en los siguientes:
+
+**HECHOS:**
+1. En los últimos meses, la comunidad de ${barrio} ha sido víctima de una ola de inseguridad creciente, manifestada en hurtos a personas, viviendas y locales comerciales.
+2. Es de especial preocupación que estos actos delictivos se están presentando de manera recurrente en horas del mediodía, aprovechando la vulnerabilidad de los ciudadanos en horarios laborales y de descanso.
+3. Los hechos reportados son: ${detalles}.
+4. La ausencia de mecanismos tecnológicos de vigilancia (cámaras) y sistemas de alerta temprana (alarmas comunitarias) facilita el accionar de los delincuentes y dificulta la reacción de la Fuerza Pública.
+
+**PRETENSIONES:**
+1. **INSTALACIÓN DE CÁMARAS:** Solicitar la implementación y conexión de cámaras de seguridad de alta definición integradas al centro de monitoreo de la Policía Nacional en puntos estratégicos de nuestro sector.
+2. **ALARMAS COMUNITARIAS:** Gestionar la instalación de un sistema de alarmas comunitarias de pánico que permita una respuesta rápida entre vecinos y autoridades.
+3. **PATRULLAJE:** Incrementar la presencia policial y patrullajes motorizados, con especial énfasis en las horas críticas detectadas (11:00 AM a 2:00 PM).
+4. **INFORME DE GESTIÓN:** Que se nos informe por escrito sobre los proyectos de inversión en seguridad tecnológica destinados a nuestro municipio para la vigencia actual.
+
+**FUNDAMENTOS DE DERECHO:**
+- **Constitución Política:** Art. 2 (Fines esenciales del Estado: garantizar la efectividad de los principios y derechos), Art. 23 (Derecho de Petición).
+- **Ley 1755 de 2015:** Por medio de la cual se regula el Derecho de Petición.
+- **Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana):** En lo referente a la prevención y la convivencia.
+
+**NOTIFICACIONES:**
+Recibiré respuesta en la siguiente dirección física/electrónica: 
+__________________________________________________________________
+Teléfono: _________________________
+
+Cordialmente,
+
+__________________________________________
+**${vocero}**
+Vocero de la Comunidad
+
+**ANEXO: PLANILLA DE FIRMAS DE RESPALDO DE LA COMUNIDAD (FOLIOS ___)**
+    `;
+
+    document.getElementById('preview').innerHTML = texto.replace(/\n/g, '<br>');
+    document.getElementById('preview').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
